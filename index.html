@@ -365,6 +365,73 @@ footer{padding:75px var(--pad) 25px;background:linear-gradient(135deg,#292522,#7
 .testi-text{font-size:14px;line-height:1.7;color:#625852;margin:12px 0 20px;text-align:left}
 .testi-author{font-size:14px;font-weight:700;margin-top:auto}
 .testi-stars{font-size:15px;letter-spacing:2px;color:#D9B95B}
+
+/* ===== MOBILE FIXES ===== */
+html{overflow-x:hidden}
+img,iframe,video{max-width:100%}
+
+/* let grid children shrink so nothing forces sideways scroll */
+.hero>*,.about-grid>*,.booking-grid>*,.faq-grid>*,
+.visit-grid>*,.form-row>*,.footer-grid>*{min-width:0}
+.booking-detail strong,.booking-detail a,.footer-links a{overflow-wrap:anywhere}
+
+/* iOS-safe form fields */
+.form-group input,.form-group select,.form-group textarea{
+  -webkit-appearance:none;appearance:none;
+  min-width:0;max-width:100%;min-height:48px;border-radius:6px}
+.form-group input[type="date"]{display:block}
+
+/* nav dropdown anchored to the bar */
+@media(max-width:1200px){
+  .nav-links{position:absolute;top:100%;left:0;right:0;
+    max-height:0;overflow:hidden;opacity:0;visibility:hidden}
+  .nav-links.open{max-height:calc(100vh - 78px);overflow:auto;opacity:1;visibility:visible}
+  .nav-links a{min-height:48px;display:flex;align-items:center}
+}
+
+/* touch devices: no sticky hover jumps */
+@media(hover:none){
+  .service-card:hover,.testi-card:hover,.nav-cta:hover,
+  .btn-primary:hover,.form-submit:hover{transform:none;box-shadow:none}
+  .gallery-item:hover img{transform:none}
+}
+
+/* phones */
+@media(max-width:650px){
+  html{scroll-padding-top:75px}
+  .section-title br,.hero-title br{display:none}
+  .floating-note{display:none}
+  .hero-visual{margin-top:10px}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .hero-stat{padding-left:10px}
+  .hero-stat-label{font-size:9px;letter-spacing:.5px}
+  .hero-eyebrow,.section-eyebrow{font-size:11px;letter-spacing:2px}
+  .section-description,.service-description{font-size:14px}
+  .btn-primary,.form-submit{width:100%;min-height:50px}
+  .about-visual{height:340px;max-width:100%}
+  .about-visual img{width:88%}
+  .about-badge{right:0;bottom:20px}
+  .gallery-caption{font-size:17px}
+  .faq-q{padding:18px 0;min-height:56px}
+  .faq-item.open .faq-answer{max-height:500px}
+  .footer-links a{display:inline-block;padding:6px 0}
+  .map-wrap{aspect-ratio:4/3;min-height:260px}
+  .hours-table td{font-size:13px;padding:11px 0}
+}
+
+.booking-message {
+  display: block;
+  color: #C94F48;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 7px;
+}
+
+.form-group input:disabled,
+.form-group select:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
 </style>
 </head>
 <body>
@@ -489,12 +556,21 @@ footer{padding:75px var(--pad) 25px;background:linear-gradient(135deg,#292522,#7
         <div class="form-group"><label for="name">Your Name *</label><input type="text" id="name" autocomplete="name" placeholder="Full name" required></div>
         <div class="form-group"><label for="phone">Phone Number *</label><input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="Your phone number" required></div>
       </div>
-      <div class="form-row">
-        <div class="form-group"><label for="date">Preferred Date</label><input type="date" id="date"></div>
-        <div class="form-group"><label for="time">Preferred Time</label>
-          <select id="time"><option value="">Select time</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option></select>
-        </div>
-      </div>
+     <div class="form-row">
+  <div class="form-group">
+    <label for="date">Preferred Date</label>
+    <input type="date" id="date" required>
+    <small id="dateMessage" class="booking-message"></small>
+  </div>
+
+  <div class="form-group">
+    <label for="time">Preferred Time</label>
+    <select id="time" required>
+      <option value="">Select date first</option>
+    </select>
+    <small id="timeMessage" class="booking-message"></small>
+  </div>
+</div>
       <div class="form-group"><label for="treatment">Treatment</label>
         <select id="treatment"><option value="">Select treatment</option><option>Consultation</option><option>General Dentistry</option><option>Cosmetic Dentistry</option><option>Dental Implants</option><option>Smile Makeover</option><option>Teeth Whitening</option><option>Root Canal Treatment</option><option>Braces and Clear Aligners</option><option>Crowns and Veneers</option><option>Pediatric Dentistry</option><option>Other</option></select>
       </div>
@@ -532,7 +608,7 @@ footer{padding:75px var(--pad) 25px;background:linear-gradient(135deg,#292522,#7
           <tr><td>Thursday</td><td>10 AM – 1 PM, 5 – 9 PM</td></tr>
           <tr><td>Friday</td><td>10 AM – 1 PM, 5 – 9 PM</td></tr>
           <tr><td>Saturday</td><td>10 AM – 1 PM, 5 – 9 PM</td></tr>
-          <tr><td>Sunday</td><td>10 AM – 1 PM, 5 – 9 PM</td></tr>
+          <tr><td>Sunday</td><td>Holiday</td></tr>
         </tbody>
       </table>
       <p class="hours-note">Call us for emergency dental care.</p>
@@ -657,6 +733,106 @@ if ("IntersectionObserver" in window) {
 } else {
   document.querySelectorAll(".service-card,.about-visual,.about-grid>div").forEach(el => el.classList.add("visible"));
 }
+
+//new code
+const dateInput = document.getElementById("date");
+const timeSelect = document.getElementById("time");
+const dateMessage = document.getElementById("dateMessage");
+const timeMessage = document.getElementById("timeMessage");
+
+// Get today's local date
+function getLocalDate() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+// Prevent past dates
+dateInput.min = getLocalDate();
+
+const slots = [
+  { label: "10:00 AM", hour: 10 },
+  { label: "11:00 AM", hour: 11 },
+  { label: "12:00 PM", hour: 12 },
+  { label: "5:00 PM", hour: 17 },
+  { label: "6:00 PM", hour: 18 },
+  { label: "7:00 PM", hour: 19 },
+  { label: "8:00 PM", hour: 20 }
+];
+
+function updateBookingSlots() {
+  const selectedDate = dateInput.value;
+
+  timeSelect.innerHTML = '<option value="">Select time</option>';
+  dateMessage.textContent = "";
+  timeMessage.textContent = "";
+
+  if (!selectedDate) {
+    timeSelect.disabled = true;
+    return;
+  }
+
+  const chosenDate = new Date(selectedDate + "T12:00:00");
+  const today = getLocalDate();
+
+  // Prevent past dates
+  if (selectedDate < today) {
+    dateMessage.textContent =
+      "Please choose today or a future date.";
+    timeSelect.disabled = true;
+    return;
+  }
+
+  // Sunday = closed
+  if (chosenDate.getDay() === 0) {
+    dateMessage.textContent =
+      "Sorry! Our clinic is closed on Sundays. Please choose Monday to Saturday.";
+
+    timeSelect.disabled = true;
+    return;
+  }
+
+  // Check current time for today's bookings
+  const now = new Date();
+  const isToday = selectedDate === today;
+
+  const availableSlots = slots.filter(slot => {
+    if (!isToday) return true;
+
+    const slotTime = new Date();
+    slotTime.setHours(slot.hour, 0, 0, 0);
+
+    return slotTime > now;
+  });
+
+  if (availableSlots.length === 0) {
+    timeMessage.textContent =
+      "No more appointments available today. Please select another date.";
+    timeSelect.disabled = true;
+    return;
+  }
+
+  availableSlots.forEach(slot => {
+    const option = document.createElement("option");
+    option.value = slot.label;
+    option.textContent = slot.label;
+    timeSelect.appendChild(option);
+  });
+
+  timeSelect.disabled = false;
+
+  if (isToday) {
+    dateMessage.textContent =
+      "Showing only upcoming appointment times.";
+  }
+}
+
+dateInput.addEventListener("change", updateBookingSlots);
+
+updateBookingSlots();
 </script>
 </body>
 </html>
