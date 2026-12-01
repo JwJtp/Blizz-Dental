@@ -12,7 +12,7 @@
 <meta name="geo.region" content="IN-KA">
 <meta name="geo.placename" content="Maragondanahalli, Bengaluru">
 <!-- CHANGE: replace with your real domain everywhere you see blizz-dental.vercel.app -->
- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="canonical" href="https://blizz-dental.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
@@ -25,8 +25,8 @@
 <meta name="twitter:title" content="Blizz Dental | Dentist in Maragondanahalli, Bengaluru">
 <meta name="twitter:description" content="Premium dental care, smile makeovers and family dentistry. Book your appointment today.">
 <meta name="twitter:image" content="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1200&q=80">
-<link rel="shortcut icon" href="images/logo.jpg" type="image/jpg">
-<link rel="icon" type="image/jpg" href="/images/logo.jpg">
+<link rel="shortcut icon" href="images/logo.jpg" type="image/jpeg">
+<link rel="icon" type="image/jpeg" href="/images/logo.jpg">
 <link rel="apple-touch-icon" href="/images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -273,6 +273,16 @@ footer{padding:75px var(--pad) 25px;background:linear-gradient(135deg,#292522,#7
 /* ===== LARGE DESKTOP ===== */
 @media(min-width:1500px){.section-wrap{max-width:1320px}.hero{padding-top:190px}}
 
+/* ===== NAV: HAMBURGER ON TABLETS & SMALL LAPTOPS ===== */
+@media(max-width:1200px){
+  nav{height:78px}
+  .menu-btn{display:flex}
+  .nav-cta{display:none}
+  .nav-links{position:fixed;top:78px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--ivory);border-bottom:1px solid var(--border);padding:8px var(--pad) 20px;max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:.3s}
+  .nav-links.open{max-height:80vh;opacity:1;visibility:visible;overflow:auto}
+  .nav-links a{font-size:15px;padding:16px 0;border-bottom:1px solid var(--border)}
+}
+
 /* ===== LAPTOP / SMALL DESKTOP ===== */
 @media(max-width:1100px){
   .nav-links{gap:20px}
@@ -282,12 +292,6 @@ footer{padding:75px var(--pad) 25px;background:linear-gradient(135deg,#292522,#7
 
 /* ===== TABLET ===== */
 @media(max-width:900px){
-  nav{height:78px}
-  .menu-btn{display:flex}
-  .nav-cta{display:none}
-  .nav-links{position:fixed;top:78px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--ivory);border-bottom:1px solid var(--border);padding:8px var(--pad) 20px;max-height:0;overflow:hidden;opacity:0;visibility:hidden;transition:.3s}
-  .nav-links.open{max-height:80vh;opacity:1;visibility:visible;overflow:auto}
-  .nav-links a{font-size:15px;padding:16px 0;border-bottom:1px solid var(--border)}
   .hero{grid-template-columns:1fr;min-height:auto;padding-top:130px;text-align:left}
   .hero-content{max-width:720px}
   .hero-visual{height:auto;margin-top:20px}
@@ -340,23 +344,27 @@ footer{padding:75px var(--pad) 25px;background:linear-gradient(135deg,#292522,#7
   .footer-grid{grid-template-columns:1fr}
   .logo{font-size:17px}
 }
+@media(min-width:651px) and (max-width:900px){
+  .services-grid .service-card:last-child,.testimonials-grid .testi-card:last-child,.gallery-grid .gallery-item:last-child{grid-column:1/-1}
+}
+@media(max-width:380px){
+  .hours-table td{font-size:13px}
+  .booking-form{padding:20px 14px}
+  .section-title{font-size:32px}
+}
+@media(max-height:500px) and (orientation:landscape){.hero{min-height:auto;padding-top:100px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 
-.booking-detail span i {
-  color: #ebe5e5;
-  margin-right: 9px;
-  font-size: 16px;
-}
+/* BOOKING ICONS */
+.booking-detail{margin-bottom:22px}
+.booking-detail span{display:block;font-weight:600;margin-bottom:8px}
+.booking-detail span i{color:#ebe5e5;margin-right:9px;font-size:16px}
 
-.booking-detail {
-  margin-bottom: 22px;
-}
-
-.booking-detail span {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
+/* TESTIMONIAL CARDS */
+.testi-card{display:flex;flex-direction:column;padding:24px}
+.testi-text{font-size:14px;line-height:1.7;color:#625852;margin:12px 0 20px;text-align:left}
+.testi-author{font-size:14px;font-weight:700;margin-top:auto}
+.testi-stars{font-size:15px;letter-spacing:2px;color:#D9B95B}
 </style>
 </head>
 <body>
@@ -468,25 +476,10 @@ footer{padding:75px var(--pad) 25px;background:linear-gradient(135deg,#292522,#7
       <h2 class="section-title">Your smile<br>deserves <em>the best.</em></h2>
       <p class="section-description">Ready to take the next step? Choose a convenient time and our team will confirm your appointment shortly.</p>
       <div class="booking-details">
-       <div class="booking-detail">
-  <span><i class="fa-solid fa-location-dot"></i> Visit Us</span>
-  <strong>Dr BR Ambedkar Rd, near VP Fresh Meats (MyChickenAndMore), Kanakanagara Circle, Maragondanahalli Main Rd, J.I. Murgondanahalli, Karnataka 560113</strong>
-</div>
-
-<div class="booking-detail">
-  <span><i class="fa-solid fa-phone"></i> Call Us</span>
-  <a href="tel:+918431573776"><b>+91 84315 73776</b></a>
-</div>
-
-<div class="booking-detail">
-  <span><i class="fa-regular fa-clock"></i> Opening Hours</span>
-  <strong>10am to 1pm and 5pm to 9pm</strong>
-</div>
-
-<div class="booking-detail">
-  <span><i class="fa-regular fa-calendar"></i> Opening Days</span>
-  <strong><b>Mon to Sat</b></strong>
-</div>
+        <div class="booking-detail"><span><i class="fa-solid fa-location-dot"></i> Visit Us</span><strong>Dr BR Ambedkar Rd, near VP Fresh Meats (MyChickenAndMore), Kanakanagara Circle, Maragondanahalli Main Rd, J.I. Murgondanahalli, Karnataka 560113</strong></div>
+        <div class="booking-detail"><span><i class="fa-solid fa-phone"></i> Call Us</span><a href="tel:+918431573776"><b>+91 84315 73776</b></a></div>
+        <div class="booking-detail"><span><i class="fa-regular fa-clock"></i> Opening Hours</span><strong>10am to 1pm and 5pm to 9pm</strong></div>
+        <div class="booking-detail"><span><i class="fa-regular fa-calendar"></i> Opening Days</span><strong><b>Mon to Sat</b></strong></div>
       </div>
     </div>
     <form class="booking-form" id="bookingForm" aria-label="Book an appointment">
@@ -520,39 +513,12 @@ footer{padding:75px var(--pad) 25px;background:linear-gradient(135deg,#292522,#7
     </div>
     <div class="testimonials-grid">
       <article class="testi-card"><div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div><p class="testi-text">"Dr. Sherin Varghese, treatment is great. Good response, understand the problem and treat based on it. Treatment us good."</p><div class="testi-author">A.M.Sampath</div></article>
-      <article class="testi-card"><div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div><p class="testi-text">"Blizz Dental is excellent! They provide gentle care, easy booking, great customer service, speedy recovery, excellent treatment, accurate diagnosis, clean & hygienic and sterilised equipment."</p><div class="testi-author">Sandeep K R</div></article>
+      <article class="testi-card"><div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div><p class="testi-text">"Blizz Dental is excellent! They provide gentle care, easy booking, great customer service, speedy recovery, excellent treatment, accurate diagnosis, clean &amp; hygienic and sterilised equipment."</p><div class="testi-author">Sandeep K R</div></article>
       <article class="testi-card"><div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div><p class="testi-text">"Blizz Dental is an excellent choice for anyone for anyone in need of dental care or physiotherapy. The doctors and physiotherapists are highly skilled and easily accessible, making it convenient for patients to receive the care they need. Overall, Blizz Dental is a top-notch establishment that consistently delivers exceptional results."</p><div class="testi-author">Venkatesh Nashi</div></article>
     </div>
   </div>
 </section>
-<style>
-  .testi-card {
-  display: flex;
-  flex-direction: column;
-  padding: 24px;
-}
 
-.testi-text {
-  font-size: 14px;
-  line-height: 1.7;
-  color: #625852;
-  margin: 12px 0 20px;
-  text-align: left;
-}
-
-.testi-author {
-  font-size: 14px;
-  font-weight: 700;
-  white-space: nowrap;
-  margin-top: auto;
-}
-
-.testi-stars {
-  font-size: 15px;
-  letter-spacing: 2px;
-  color: #D9B95B;
-}
-</style>
 <section class="visit" id="visit">
   <div class="section-wrap visit-grid">
     <div>
@@ -625,6 +591,7 @@ footer{padding:75px var(--pad) 25px;background:linear-gradient(135deg,#292522,#7
     </div>
     <div class="footer-bottom">
       <span>© <span id="year">2026</span> Blizz Dental. All rights reserved.</span>
+       <a href="https://nexobova.com" target="_blank" rel="noopener">Powered by nexobova</a>
       <span>Dental clinic in Maragondanahalli, Bengaluru</span>
     </div>
   </div>
@@ -651,7 +618,7 @@ function toggleMenu(open){
 }
 menuBtn.addEventListener("click", () => toggleMenu(!navLinks.classList.contains("open")));
 navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => toggleMenu(false)));
-window.addEventListener("resize", () => { if (innerWidth > 900) toggleMenu(false); });
+window.addEventListener("resize", () => { if (innerWidth > 1200) toggleMenu(false); });
 
 // FAQ accordion
 document.querySelectorAll(".faq-q").forEach(q => {
