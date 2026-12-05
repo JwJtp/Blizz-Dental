@@ -435,6 +435,84 @@ img,iframe,video{max-width:100%}
   opacity: 0.65;
   cursor: not-allowed;
 }
+
+/* =====================================
+   BLIZZ DENTAL - FOOTER SOCIAL ICONS
+===================================== */
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+/* Common Icon Styling */
+.footer-socials a {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #ffffff !important;
+  font-size: 20px;
+  text-decoration: none;
+  border: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* WhatsApp - Signature Green */
+.footer-socials a[href*="wa.me"] {
+  background-color: #25D366 !important;
+  background-image: none !important;
+}
+
+/* WhatsApp Hover */
+.footer-socials a[href*="wa.me"]:hover {
+  background-color: #128C7E !important;
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);
+}
+
+/* Instagram - Signature Gradient */
+.footer-socials a[href*="instagram.com"] {
+  background: linear-gradient(
+    45deg,
+    #feda75 0%,
+    #fa7e1e 25%,
+    #d62976 50%,
+    #962fbf 75%,
+    #4f5bd5 100%
+  ) !important;
+}
+
+/* Instagram Hover */
+.footer-socials a[href*="instagram.com"]:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(214, 41, 118, 0.35);
+}
+
+/* Icon Alignment */
+.footer-socials a i {
+  display: block;
+  line-height: 1;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .footer-socials {
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .footer-socials a {
+    width: 40px;
+    height: 40px;
+    font-size: 19px;
+  }
+}
 </style>
 </head>
 <body>
@@ -579,6 +657,12 @@ img,iframe,video{max-width:100%}
       <div class="booking-details">
         <div class="booking-detail"><span><i class="fa-solid fa-location-dot"></i> Visit Us</span><strong>Dr BR Ambedkar Rd, near VP Fresh Meats (MyChickenAndMore), Kanakanagara Circle, Maragondanahalli Main Rd, J.I. Murgondanahalli, Karnataka 560113</strong></div>
         <div class="booking-detail"><span><i class="fa-solid fa-phone"></i> Call Us</span><a href="tel:+918431573776"><b>+91 84315 73776</b></a></div>
+        <div class="booking-detail">
+  <span><i class="fa-solid fa-envelope"></i> Email Us</span>
+  <a href="mailto:blizzdental@gmail.com">
+    <b>blizzdental@gmail.com</b>
+  </a>
+</div>
         <div class="booking-detail"><span><i class="fa-regular fa-clock"></i> Opening Hours</span><strong>10am to 1pm and 5pm to 9pm</strong></div>
         <div class="booking-detail"><span><i class="fa-regular fa-calendar"></i> Opening Days</span><strong><b>Mon to Sat</b></strong></div>
       </div>
@@ -689,7 +773,18 @@ Thank you so much.."</p><div class="testi-author">Suman Bob</div></article>
       <div>
         <div class="footer-brand">BLIZZ <span>DENTAL.</span></div>
         <p class="footer-about">Thoughtful dental care, personalized treatments and beautiful smiles. Your smile is our signature.</p>
+        <div class="footer-socials"><br>
+  <a href="https://wa.me/918431573776"
+     target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+<a href="https://www.instagram.com/blizzdental?cnvx=MTlqNm53NjY1ZzlxdQ=="
+     target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+    <i class="fa-brands fa-instagram"></i>
+  </a>
+</div>
       </div>
+      
       <div>
         <h2 class="footer-heading">Explore</h2>
         <ul class="footer-links"><li><a href="#home">Home</a></li><li><a href="#about">About Us</a></li><li><a href="#services">Services</a></li><li><a href="#smile-gallery">Smile Gallery</a></li></ul>
@@ -702,8 +797,11 @@ Thank you so much.."</p><div class="testi-author">Suman Bob</div></article>
         <h2 class="footer-heading">Get In Touch</h2>
         <ul class="footer-links"><li><a href="tel:+918431573776">+91 84315 73776</a></li><li><a href="#contact">Book Appointment</a></li><li><a href="#visit">Hours &amp; Location</a></li><li><a href="#faq">FAQs</a></li></ul>
       </div>
+      
     </div>
+    
     <div class="footer-bottom">
+      
       <span>© <span id="year">2026</span> Blizz Dental. All rights reserved.</span>
        <a href="https://nexobova.com" target="_blank" rel="noopener">Powered by nexobova</a>
       <span>Dental clinic in Maragondanahalli, Bengaluru</span>
@@ -716,7 +814,9 @@ Thank you so much.."</p><div class="testi-author">Suman Bob</div></article>
 <div class="mobile-bar">
   <a href="tel:+918431573776"><b>☎</b>Call</a>
   <a href="https://wa.me/918431573776" target="_blank" rel="noopener"><b>✆</b>WhatsApp</a>
+  
   <a href="#contact"><b>✦</b>Book Now</a>
+  
 </div>
 
 <script>
