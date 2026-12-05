@@ -166,7 +166,15 @@ section{position:relative}
 .about-list li::before{content:"✓";flex:none;background:var(--sage2);color:var(--olive3);border-radius:50%;width:23px;height:23px;display:grid;place-items:center;font-size:11px}
 
 /* SERVICES */
-.services{background:linear-gradient(120deg,#E8160C 0%,#FF3D00 45%,#FF7A00 100%);color:#fff}
+.services {
+    background: linear-gradient(
+        120deg,
+        #D05A55 0%,
+        #C9514C 50%,
+        #C14B48 100%
+    );
+    color: #FFF9F4;
+}
 .services .section-heading{margin:0 auto 55px;text-align:center}
 .services .section-eyebrow{justify-content:center;color:#fff}
 .services .section-eyebrow::before{background:#FFC21A}
@@ -543,10 +551,23 @@ img,iframe,video{max-width:100%}
 }
 
 .logo-img {
-  width: 96px;
+  width: 120px;
   height: 56px;
   object-fit: contain;
   display: block;
+}
+
+.logo {
+    background: transparent !important;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.logo img {
+    display: block;
+    background: transparent;
+    object-fit: contain;
 }
   </style>
 
@@ -614,12 +635,11 @@ img,iframe,video{max-width:100%}
       <article class="service-card"><div class="service-icon" aria-hidden="true">❋</div><h3 class="service-name">Root Canal Treatment</h3><p class="service-description">Relieve pain and preserve your natural tooth with safe, comfortable root canal therapy.</p><div class="service-number">06 / DENTAL CARE</div></article>
       <article class="service-card"><div class="service-icon" aria-hidden="true">≋</div><h3 class="service-name">Braces &amp; Clear Aligners</h3><p class="service-description">Traditional braces and clear aligner solutions designed to improve tooth alignment and bite correction with precision.</p><div class="service-number">07 / ORTHODONTICS</div></article>
       <article class="service-card"><div class="service-icon" aria-hidden="true">✺</div><h3 class="service-name">Crowns &amp; Veneers</h3><p class="service-description">Restore damaged teeth or design a flawless smile with natural-looking crowns and veneers.</p><div class="service-number">08 / RESTORATIVE</div></article>
-      <article class="service-card"><div class="service-icon" aria-hidden="true">☺</div><h3 class="service-name">Pediatric Dentistry</h3><p class="service-description">Gentle, compassionate dental care for growing smiles at every stage of childhood.</p><div class="service-number">09 / FAMILY CARE</div></article>
+      <article class="service-card"><div class="service-icon" aria-hidden="true">☺</div><h3 class="service-name">Pediatric Dentistry</h3><p class="service-description">Gentle compassionate dental care for every stage of childhood.</p><div class="service-number">09 / FAMILY CARE</div></article>
     </div>
   </div>
 </section>
 
-<style></style>
 
 <section class="gallery" id="smile-gallery">
   <div class="section-wrap">
@@ -701,7 +721,7 @@ img,iframe,video{max-width:100%}
 <section class="testimonials" id="testimonials">
   <div class="section-wrap">
     <div class="section-heading">
-      <p class="section-eyebrow">Kind Words</p>
+      <p class="section-eyebrow">Patient Testimonials</p>
       <h2 class="section-title">Smiles that speak <br><em>for themselves.</em></h2>
       <p class="section-description">Great experiences begin with great care.</p>
     </div>
@@ -739,9 +759,21 @@ Thank you so much.."</p><div class="testi-author">Suman Bob</div></article>
       <p class="section-eyebrow">Find Us</p>
       <h2 class="section-title">Our <em>Location</em></h2>
       <div class="map-wrap">
-       <iframe title="Blizz Dental location map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Kanakanagara%20Circle%20Maragondanahalli%20Main%20Rd%20Bengaluru%20560113&output=embed"></iframe>
-      </div>
-      <a class="btn-primary map-link" href="https://www.google.com/maps/search/?api=1&query=Kanakanagara+Circle+Maragondanahalli+Main+Rd+Bengaluru+560113" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+        <iframe
+    title="Blizz Dental location map"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    src="https://maps.google.com/maps?q=Blizz+Dental%2C+13.0378658%2C77.6859506&z=17&hl=en&output=embed">
+  </iframe>
+</div>
+
+<a
+  class="btn-primary map-link"
+  href="https://www.google.com/maps/place/Blizz+Dental/@13.0378681,77.685953,17z/"
+  target="_blank"
+  rel="noopener">
+  Open in Google Maps ↗
+</a>
     </div>
   </div>
 </section>
