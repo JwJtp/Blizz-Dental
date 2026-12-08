@@ -668,55 +668,156 @@ img,iframe,video{max-width:100%}
 @media(max-width:380px){.gallery-images{gap:8px}.image-box img{height:160px}}
 </style>
 
+```html
 <section class="booking-section" id="contact">
   <div class="section-wrap booking-grid">
-    <div>
-      <p class="section-eyebrow">Easy Online Booking</p>
-      <h2 class="section-title">Your smile <br>deserves <em>the best.</em></h2>
-      <p class="section-description">Ready to take the next step? Choose a convenient time and our team will confirm your appointment shortly.</p>
-      <div class="booking-details">
-        <div class="booking-detail"><span><i class="fa-solid fa-location-dot"></i> Visit Us</span><strong>Dr BR Ambedkar Rd, near VP Fresh Meats (MyChickenAndMore), Kanakanagara Circle, Maragondanahalli Main Rd, J.I. Murgondanahalli, Karnataka 560113</strong></div>
-        <div class="booking-detail"><span><i class="fa-solid fa-phone"></i> Call Us</span><a href="tel:+918431573776"><b>+91 84315 73776</b></a></div>
-        <div class="booking-detail">
-  <span><i class="fa-solid fa-envelope"></i> Email Us</span>
-  <a href="mailto:blizzdental@gmail.com">
-    <b>blizzdental@gmail.com</b>
-  </a>
-</div>
-        <div class="booking-detail"><span><i class="fa-regular fa-clock"></i> Opening Hours</span><strong>10am to 1pm and 5pm to 9pm</strong></div>
-        <div class="booking-detail"><span><i class="fa-regular fa-calendar"></i> Opening Days</span><strong><b>Mon to Sat</b></strong></div>
-      </div>
-    </div>
+
+    <!-- LEFT: BOOKING FORM FIRST -->
     <form class="booking-form" id="bookingForm" aria-label="Book an appointment">
+
       <h3>Book an Appointment</h3>
       <p>Share your details and we'll help arrange your visit.</p>
-      <div class="form-row">
-        <div class="form-group"><label for="name">Your Name *</label><input type="text" id="name" autocomplete="name" placeholder="Full name" required></div>
-        <div class="form-group"><label for="phone">Phone Number *</label><input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="Your phone number" required></div>
-      </div>
-     <div class="form-row">
-  <div class="form-group">
-    <label for="date">Preferred Date</label>
-    <input type="date" id="date" required>
-    <small id="dateMessage" class="booking-message"></small>
-  </div>
 
-  <div class="form-group">
-    <label for="time">Preferred Time</label>
-    <select id="time" required>
-      <option value="">Select date first</option>
-    </select>
-    <small id="timeMessage" class="booking-message"></small>
-  </div>
-</div>
-      <div class="form-group"><label for="treatment">Treatment</label>
-        <select id="treatment"><option value="">Select treatment</option><option>Consultation</option><option>General Dentistry</option><option>Cosmetic Dentistry</option><option>Dental Implants</option><option>Smile Makeover</option><option>Teeth Whitening</option><option>Root Canal Treatment</option><option>Braces and Clear Aligners</option><option>Crowns and Veneers</option><option>Pediatric Dentistry</option><option>Other</option></select>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Your Name *</label>
+          <input type="text" id="name" autocomplete="name" placeholder="Full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="Your phone number" required>
+        </div>
       </div>
-      <div class="form-group"><label for="message">Additional Message</label><textarea id="message" placeholder="Tell us how we can help..."></textarea></div>
-      <button type="submit" class="form-submit">Request Appointment ↗</button>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="date">Preferred Date</label>
+          <input type="date" id="date" required>
+          <small id="dateMessage" class="booking-message"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="time">Preferred Time</label>
+          <select id="time" required>
+            <option value="">Select date first</option>
+          </select>
+          <small id="timeMessage" class="booking-message"></small>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="treatment">Treatment</label>
+        <select id="treatment">
+          <option value="">Select treatment</option>
+          <option>Consultation</option>
+          <option>General Dentistry</option>
+          <option>Cosmetic Dentistry</option>
+          <option>Dental Implants</option>
+          <option>Smile Makeover</option>
+          <option>Teeth Whitening</option>
+          <option>Root Canal Treatment</option>
+          <option>Braces and Clear Aligners</option>
+          <option>Crowns and Veneers</option>
+          <option>Pediatric Dentistry</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Additional Message</label>
+        <textarea id="message" placeholder="Tell us how we can help..."></textarea>
+      </div>
+
+      <button type="submit" class="form-submit">
+        Request Appointment ↗
+      </button>
+
     </form>
+
+
+    <!-- RIGHT: CLINIC INFORMATION -->
+    <div class="booking-info">
+
+      <p class="section-eyebrow">Easy Online Booking</p>
+
+      <h2 class="section-title">
+        Your smile <br>deserves <em>the best.</em>
+      </h2>
+
+      <p class="section-description">
+        Ready to take the next step? Choose a convenient time and our team will confirm your appointment shortly.
+      </p>
+
+      <div class="booking-details">
+
+        <div class="booking-detail">
+          <span>
+            <i class="fa-solid fa-location-dot"></i> Visit Us
+          </span>
+          <strong>
+            Dr BR Ambedkar Rd, near VP Fresh Meats (MyChickenAndMore), Kanakanagara Circle, Maragondanahalli Main Rd, J.I. Murgondanahalli, Karnataka 560113
+          </strong>
+        </div>
+
+        <div class="booking-detail">
+          <span>
+            <i class="fa-solid fa-phone"></i> Call Us
+          </span>
+          <a href="tel:+918431573776">
+            <b>+91 84315 73776</b>
+          </a>
+        </div>
+
+        <div class="booking-detail">
+          <span>
+            <i class="fa-solid fa-envelope"></i> Email Us
+          </span>
+          <a href="mailto:blizzdental@gmail.com">
+            <b>blizzdental@gmail.com</b>
+          </a>
+        </div>
+
+        <div class="booking-detail">
+          <span>
+            <i class="fa-regular fa-clock"></i> Opening Hours
+          </span>
+          <strong>10am to 1pm and 5pm to 9pm</strong>
+        </div>
+
+        <div class="booking-detail">
+          <span>
+            <i class="fa-regular fa-calendar"></i> Opening Days
+          </span>
+          <strong><b>Mon to Sat</b></strong>
+        </div>
+
+      </div>
+    </div>
+
   </div>
 </section>
+<style>.booking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.booking-form {
+  order: 1;
+}
+
+.booking-info {
+  order: 2;
+}
+
+@media (max-width: 768px) {
+  .booking-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+}</style>
 
 <section class="testimonials" id="testimonials">
   <div class="section-wrap">
