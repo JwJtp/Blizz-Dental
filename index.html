@@ -671,7 +671,6 @@ One-stop solution for all your dental needs!</p>
 </style>
 
 
-
 <section class="booking-section" id="contact">
   <div class="section-wrap booking-grid">
 
@@ -695,7 +694,9 @@ One-stop solution for all your dental needs!</p>
             <i class="fa-solid fa-location-dot"></i> Visit Us
           </span>
           <strong>
-            Dr BR Ambedkar Rd, near VP Fresh Meats (MyChickenAndMore), Kanakanagara Circle, Maragondanahalli Main Rd, J.I. Murgondanahalli, Karnataka 560113
+            Dr BR Ambedkar Rd, near VP Fresh Meats (MyChickenAndMore),
+            Kanakanagara Circle, Maragondanahalli Main Rd,
+            J.I. Murgondanahalli, Karnataka 560113
           </strong>
         </div>
 
@@ -736,23 +737,41 @@ One-stop solution for all your dental needs!</p>
 
 
     <!-- RIGHT: BOOKING FORM -->
-    <form class="booking-form" id="bookingForm" aria-label="Book an appointment">
+    <form class="booking-form"
+          id="bookingForm"
+          aria-label="Book an appointment">
+
+      <!-- CLOSE BUTTON -->
+      <button type="button"
+              class="booking-close"
+              id="closeBooking"
+              aria-label="Close appointment form">
+        &times;
+      </button>
 
       <h3>Book an Appointment</h3>
+
       <p>Share your details and we'll help arrange your visit.</p>
 
       <div class="form-row">
 
         <div class="form-group">
           <label for="name">Your Name *</label>
-          <input type="text" id="name" autocomplete="name"
-            placeholder="Full name" required>
+          <input type="text"
+                 id="name"
+                 autocomplete="name"
+                 placeholder="Full name"
+                 required>
         </div>
 
         <div class="form-group">
           <label for="phone">Phone Number *</label>
-          <input type="tel" id="phone" autocomplete="tel"
-            inputmode="tel" placeholder="Your phone number" required>
+          <input type="tel"
+                 id="phone"
+                 autocomplete="tel"
+                 inputmode="tel"
+                 placeholder="Your phone number"
+                 required>
         </div>
 
       </div>
@@ -795,7 +814,8 @@ One-stop solution for all your dental needs!</p>
 
       <div class="form-group">
         <label for="message">Additional Message</label>
-        <textarea id="message" placeholder="Tell us how we can help..."></textarea>
+        <textarea id="message"
+                  placeholder="Tell us how we can help..."></textarea>
       </div>
 
       <button type="submit" class="form-submit">
@@ -807,10 +827,12 @@ One-stop solution for all your dental needs!</p>
   </div>
 </section>
 
-<style>
-/* BOOKING SECTION - LAYOUT ONLY */
 
-/* BOOKING SECTION */
+<style>
+
+/* =================================
+   BOOKING SECTION - DESKTOP
+================================= */
 
 .section-wrap.booking-grid {
   display: grid;
@@ -827,6 +849,7 @@ One-stop solution for all your dental needs!</p>
 .booking-form {
   order: 2;
   min-width: 0;
+  position: relative;
 }
 
 .booking-form .form-row {
@@ -835,7 +858,30 @@ One-stop solution for all your dental needs!</p>
   gap: 18px;
 }
 
-/* MOBILE LAYOUT */
+
+/* =================================
+   CLOSE BUTTON
+================================= */
+
+.booking-close {
+  display: none;
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  border: none;
+  background: transparent;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+  z-index: 10;
+}
+
+
+/* =================================
+   MOBILE BOOKING POPUP
+================================= */
+
 @media (max-width: 768px) {
 
   .section-wrap.booking-grid {
@@ -847,76 +893,56 @@ One-stop solution for all your dental needs!</p>
     order: 1;
   }
 
+  /* Hide form normally on mobile */
   .booking-form {
-    order: 2;
-    display: block !important;
-    width: 100%;
+    display: none !important;
   }
 
-  .booking-form .form-row {
-    grid-template-columns: 1fr;
-  }
-
-  /* Compact spacing */
-  .booking-section {
-    scroll-margin-top: 75px;
-  }
-
-  #bookingForm {
-    scroll-margin-top: 85px;
-  }
-}
-
-/* MOBILE APPOINTMENT POPUP */
-
-@media (max-width: 768px) {
-
-  .booking-section.booking-modal-open {
-    position: relative;
-  }
-
+  /* Dark background overlay */
   .booking-section.booking-modal-open::before {
     content: "";
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.65);
+    background: rgba(0, 0, 0, 0.70);
     z-index: 9998;
   }
 
+  /* Show form in centre */
   .booking-section.booking-modal-open .booking-form {
     display: block !important;
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: calc(100% - 32px);
+
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+
+    width: calc(100% - 30px) !important;
     max-width: 440px;
-    max-height: 85vh;
+
+    max-height: 82vh;
     overflow-y: auto;
-    z-index: 9999;
-    margin: 0;
-    padding: 24px 18px;
+
+    margin: 0 !important;
+    padding: 30px 20px;
+
     box-sizing: border-box;
+    z-index: 9999;
   }
 
+  /* Show close button */
+  .booking-section.booking-modal-open .booking-close {
+    display: block;
+  }
+
+  /* Mobile form fields */
   .booking-form .form-row {
     grid-template-columns: 1fr;
   }
-}
 
-/* Close button */
-.booking-close {
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  border: none;
-  background: transparent;
-  font-size: 25px;
-  cursor: pointer;
-  color: inherit;
 }
 
 </style>
+
 
 <section class="testimonials" id="testimonials">
   <div class="section-wrap">
@@ -1218,47 +1244,6 @@ updateBookingSlots();
 
 
 
-
-document.addEventListener("DOMContentLoaded", () => {
-
-  const section = document.querySelector(".booking-section");
-  const form = document.getElementById("bookingForm");
-  const close = document.getElementById("closeBooking");
-
-  // Find Book Now buttons in navigation
-  document.querySelectorAll('a[href="#bookingForm"]').forEach(button => {
-
-    button.addEventListener("click", event => {
-
-      if (window.innerWidth > 768) return;
-
-      event.preventDefault();
-
-      section.classList.add("booking-modal-open");
-      document.body.style.overflow = "hidden";
-
-    });
-
-  });
-
-  // Close popup
-  close.addEventListener("click", () => {
-    section.classList.remove("booking-modal-open");
-    document.body.style.overflow = "";
-  });
-
-  // Close when clicking outside the form
-  section.addEventListener("click", event => {
-    if (
-      section.classList.contains("booking-modal-open") &&
-      !form.contains(event.target)
-    ) {
-      section.classList.remove("booking-modal-open");
-      document.body.style.overflow = "";
-    }
-  });
-
-});
 
 </script>
 </body>
