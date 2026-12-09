@@ -1245,6 +1245,80 @@ updateBookingSlots();
 
 
 
+document.addEventListener("DOMContentLoaded", function () {
+
+  const section = document.querySelector(".booking-section");
+  const form = document.getElementById("bookingForm");
+  const closeBtn = document.getElementById("closeBooking");
+
+  if (!section || !form || !closeBtn) return;
+
+  let previousOverflow = "";
+
+  function openBooking(event) {
+
+    // Desktop keeps its normal form layout
+    if (window.innerWidth > 768) return;
+
+    event.preventDefault();
+
+    previousOverflow = document.body.style.overflow;
+
+    section.classList.add("booking-modal-open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeBooking() {
+
+    section.classList.remove("booking-modal-open");
+    document.body.style.overflow = previousOverflow;
+
+  }
+
+  // Listen for Book Now buttons
+  document.addEventListener("click", function (event) {
+
+    const bookButton = event.target.closest(
+      'a[href="#bookingForm"], a[href="#contact"]'
+    );
+
+    if (bookButton) {
+      openBooking(event);
+    }
+
+  });
+
+  // Close using X
+  closeBtn.addEventListener("click", closeBooking);
+
+  // Close when clicking outside the form
+  section.addEventListener("click", function (event) {
+
+    if (
+      section.classList.contains("booking-modal-open") &&
+      !form.contains(event.target)
+    ) {
+      closeBooking();
+    }
+
+  });
+
+  // Close using Escape key
+  document.addEventListener("keydown", function (event) {
+
+    if (
+      event.key === "Escape" &&
+      section.classList.contains("booking-modal-open")
+    ) {
+      closeBooking();
+    }
+
+  });
+
+});
+
+
+
 </script>
 </body>
 </html>
