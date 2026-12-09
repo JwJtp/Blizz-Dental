@@ -810,6 +810,14 @@ One-stop solution for all your dental needs!</p>
 <style>
 /* BOOKING SECTION - LAYOUT ONLY */
 
+
+/* =========================================
+   BLIZZ DENTAL - BOOKING SECTION
+   Compact mobile layout
+   Existing branding and colours preserved
+========================================= */
+
+/* Desktop layout */
 .section-wrap.booking-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -817,30 +825,34 @@ One-stop solution for all your dental needs!</p>
   align-items: center;
 }
 
-/* Left information */
+.booking-info,
+.booking-form {
+  min-width: 0;
+}
+
 .booking-info {
   order: 1;
-  min-width: 0;
 }
 
-/* Right booking form */
 .booking-form {
   order: 2;
-  min-width: 0;
 }
 
-/* Two-column form fields */
 .booking-form .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px;
 }
 
-/* Mobile layout */
+/* =========================================
+   TABLET
+========================================= */
+
 @media (max-width: 768px) {
+
   .section-wrap.booking-grid {
     grid-template-columns: 1fr;
-    gap: 35px;
+    gap: 25px;
   }
 
   .booking-info {
@@ -852,11 +864,165 @@ One-stop solution for all your dental needs!</p>
   }
 }
 
+/* =========================================
+   MOBILE OPTIMIZATION
+========================================= */
+
 @media (max-width: 500px) {
+
+  /* Reduce excessive section spacing */
+  .booking-section {
+    padding-top: 35px !important;
+    padding-bottom: 25px !important;
+  }
+
+  .section-wrap.booking-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  /* Compact introduction */
+  .booking-info {
+    width: 100%;
+  }
+
+  .booking-info .section-eyebrow {
+    margin-bottom: 14px;
+    font-size: 12px;
+    letter-spacing: 3px;
+  }
+
+  .booking-info .section-title {
+    font-size: clamp(32px, 9vw, 43px);
+    line-height: 1.12;
+    margin-bottom: 14px;
+  }
+
+  .booking-info .section-description {
+    font-size: 15px;
+    line-height: 1.55;
+    margin-bottom: 22px;
+  }
+
+  /* Compact clinic information */
+  .booking-details {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .booking-detail {
+    margin: 0 !important;
+  }
+
+  .booking-detail > span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .booking-detail > span i {
+    font-size: 15px;
+  }
+
+  .booking-detail strong,
+  .booking-detail a {
+    display: block;
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  /* Bring appointment form closer */
+  .booking-form {
+    width: 100%;
+    padding: 22px 18px !important;
+    margin-top: 0 !important;
+    border-radius: 20px !important;
+    box-sizing: border-box;
+  }
+
+  .booking-form h3 {
+    font-size: 29px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .booking-form > p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+
+  /* Single-column form */
   .booking-form .form-row {
     grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .booking-form .form-group {
+    margin-bottom: 14px;
+    width: 100%;
+  }
+
+  .booking-form label {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .booking-form input,
+  .booking-form select,
+  .booking-form textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+
+  .booking-form textarea {
+    min-height: 75px;
+  }
+
+  .booking-form .form-submit {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 5px;
   }
 }
+
+/* Smaller phones */
+@media (max-width: 380px) {
+
+  .booking-section {
+    padding-top: 25px !important;
+  }
+
+  .section-wrap.booking-grid {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .booking-info .section-title {
+    font-size: 32px;
+  }
+
+  .booking-form {
+    padding: 18px 14px !important;
+  }
+
+  .booking-form h3 {
+    font-size: 26px;
+  }
+}
+
 </style>
 
 <section class="testimonials" id="testimonials">
