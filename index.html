@@ -576,7 +576,9 @@ img,iframe,video{max-width:100%}
   <div class="hero-content">
     <p class="hero-eyebrow">Dental Clinic in Maragondanahalli, Bengaluru</p>
     <h1 class="hero-title">Where Every <br>Smile Becomes <br><em>A Masterpiece.</em></h1>
-    <p class="hero-description">Experience professional dental care from routine dental check-ups, xrays, implants, clear aligners, braces, crown and bridges,tooth coloured fillings,teeth whitening to kids dentistry. One-stop solution for all your dental needs.</p>
+    <p class="hero-description">From routine dental check-ups and X-rays to dental implants, clear aligners, braces, crowns and bridges, tooth-coloured fillings, teeth whitening, and kids' dentistry — we provide complete dental solutions for the entire family.
+
+One-stop solution for all your dental needs!</p>
     <div class="hero-buttons">
       <a href="#contact" class="btn-primary">Book Your Visit ↗</a>
       <a href="#services" class="btn-secondary">Explore Treatments</a>
@@ -669,74 +671,11 @@ img,iframe,video{max-width:100%}
 </style>
 
 
+
 <section class="booking-section" id="contact">
   <div class="section-wrap booking-grid">
 
-    <!-- LEFT: BOOKING FORM FIRST -->
-    <form class="booking-form" id="bookingForm" aria-label="Book an appointment">
-
-      <h3>Book an Appointment</h3>
-      <p>Share your details and we'll help arrange your visit.</p>
-
-      <div class="form-row">
-        <div class="form-group">
-          <label for="name">Your Name *</label>
-          <input type="text" id="name" autocomplete="name" placeholder="Full name" required>
-        </div>
-
-        <div class="form-group">
-          <label for="phone">Phone Number *</label>
-          <input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="Your phone number" required>
-        </div>
-      </div>
-
-      <div class="form-row">
-        <div class="form-group">
-          <label for="date">Preferred Date</label>
-          <input type="date" id="date" required>
-          <small id="dateMessage" class="booking-message"></small>
-        </div>
-
-        <div class="form-group">
-          <label for="time">Preferred Time</label>
-          <select id="time" required>
-            <option value="">Select date first</option>
-          </select>
-          <small id="timeMessage" class="booking-message"></small>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="treatment">Treatment</label>
-        <select id="treatment">
-          <option value="">Select treatment</option>
-          <option>Consultation</option>
-          <option>General Dentistry</option>
-          <option>Cosmetic Dentistry</option>
-          <option>Dental Implants</option>
-          <option>Smile Makeover</option>
-          <option>Teeth Whitening</option>
-          <option>Root Canal Treatment</option>
-          <option>Braces and Clear Aligners</option>
-          <option>Crowns and Veneers</option>
-          <option>Pediatric Dentistry</option>
-          <option>Other</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="message">Additional Message</label>
-        <textarea id="message" placeholder="Tell us how we can help..."></textarea>
-      </div>
-
-      <button type="submit" class="form-submit">
-        Request Appointment ↗
-      </button>
-
-    </form>
-
-
-    <!-- RIGHT: CLINIC INFORMATION -->
+    <!-- LEFT: CLINIC INFORMATION -->
     <div class="booking-info">
 
       <p class="section-eyebrow">Easy Online Booking</p>
@@ -789,35 +728,136 @@ img,iframe,video{max-width:100%}
           <span>
             <i class="fa-regular fa-calendar"></i> Opening Days
           </span>
-          <strong><b>Mon to Sat</b></strong>
+          <strong>Mon to Sat</strong>
         </div>
 
       </div>
     </div>
 
+
+    <!-- RIGHT: BOOKING FORM -->
+    <form class="booking-form" id="bookingForm" aria-label="Book an appointment">
+
+      <h3>Book an Appointment</h3>
+      <p>Share your details and we'll help arrange your visit.</p>
+
+      <div class="form-row">
+
+        <div class="form-group">
+          <label for="name">Your Name *</label>
+          <input type="text" id="name" autocomplete="name"
+            placeholder="Full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" autocomplete="tel"
+            inputmode="tel" placeholder="Your phone number" required>
+        </div>
+
+      </div>
+
+      <div class="form-row">
+
+        <div class="form-group">
+          <label for="date">Preferred Date</label>
+          <input type="date" id="date" required>
+          <small id="dateMessage" class="booking-message"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="time">Preferred Time</label>
+          <select id="time" required>
+            <option value="">Select date first</option>
+          </select>
+          <small id="timeMessage" class="booking-message"></small>
+        </div>
+
+      </div>
+
+      <div class="form-group">
+        <label for="treatment">Treatment</label>
+        <select id="treatment">
+          <option value="">Select treatment</option>
+          <option>Consultation</option>
+          <option>General Dentistry</option>
+          <option>Cosmetic Dentistry</option>
+          <option>Dental Implants</option>
+          <option>Smile Makeover</option>
+          <option>Teeth Whitening</option>
+          <option>Root Canal Treatment</option>
+          <option>Braces and Clear Aligners</option>
+          <option>Crowns and Veneers</option>
+          <option>Pediatric Dentistry</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Additional Message</label>
+        <textarea id="message" placeholder="Tell us how we can help..."></textarea>
+      </div>
+
+      <button type="submit" class="form-submit">
+        Request Appointment ↗
+      </button>
+
+    </form>
+
   </div>
 </section>
-<style>.booking-grid {
+
+<style>
+/* BOOKING SECTION - LAYOUT ONLY */
+
+.section-wrap.booking-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 55px;
   align-items: center;
 }
 
-.booking-form {
-  order: 1;
-}
-
+/* Left information */
 .booking-info {
-  order: 2;
+  order: 1;
+  min-width: 0;
 }
 
+/* Right booking form */
+.booking-form {
+  order: 2;
+  min-width: 0;
+}
+
+/* Two-column form fields */
+.booking-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+/* Mobile layout */
 @media (max-width: 768px) {
-  .booking-grid {
+  .section-wrap.booking-grid {
     grid-template-columns: 1fr;
     gap: 35px;
   }
-}</style>
+
+  .booking-info {
+    order: 1;
+  }
+
+  .booking-form {
+    order: 2;
+  }
+}
+
+@media (max-width: 500px) {
+  .booking-form .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
 
 <section class="testimonials" id="testimonials">
   <div class="section-wrap">
