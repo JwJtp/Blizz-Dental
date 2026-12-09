@@ -810,6 +810,7 @@ One-stop solution for all your dental needs!</p>
 <style>
 /* BOOKING SECTION - LAYOUT ONLY */
 
+/* BOOKING SECTION */
 
 .section-wrap.booking-grid {
   display: grid;
@@ -834,37 +835,38 @@ One-stop solution for all your dental needs!</p>
   gap: 18px;
 }
 
-/* Mobile layout */
+/* MOBILE LAYOUT */
 @media (max-width: 768px) {
 
   .section-wrap.booking-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 25px;
   }
 
   .booking-info {
     order: 1;
   }
 
-  /* Hide form until Book Now is clicked */
   .booking-form {
-    display: none;
-  }
-
-  /* Reveal form on click */
-  .booking-section.booking-open .booking-form {
-    display: block;
+    order: 2;
+    display: block !important;
     width: 100%;
-    margin-top: 20px;
   }
-}
 
-/* Small mobile screens */
-@media (max-width: 500px) {
   .booking-form .form-row {
     grid-template-columns: 1fr;
   }
+
+  /* Compact spacing */
+  .booking-section {
+    scroll-margin-top: 75px;
+  }
+
+  #bookingForm {
+    scroll-margin-top: 85px;
+  }
 }
+
 </style>
 
 <section class="testimonials" id="testimonials">
