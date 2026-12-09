@@ -867,6 +867,55 @@ One-stop solution for all your dental needs!</p>
   }
 }
 
+/* MOBILE APPOINTMENT POPUP */
+
+@media (max-width: 768px) {
+
+  .booking-section.booking-modal-open {
+    position: relative;
+  }
+
+  .booking-section.booking-modal-open::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 9998;
+  }
+
+  .booking-section.booking-modal-open .booking-form {
+    display: block !important;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% - 32px);
+    max-width: 440px;
+    max-height: 85vh;
+    overflow-y: auto;
+    z-index: 9999;
+    margin: 0;
+    padding: 24px 18px;
+    box-sizing: border-box;
+  }
+
+  .booking-form .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Close button */
+.booking-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  border: none;
+  background: transparent;
+  font-size: 25px;
+  cursor: pointer;
+  color: inherit;
+}
+
 </style>
 
 <section class="testimonials" id="testimonials">
@@ -1169,6 +1218,47 @@ updateBookingSlots();
 
 
 
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const section = document.querySelector(".booking-section");
+  const form = document.getElementById("bookingForm");
+  const close = document.getElementById("closeBooking");
+
+  // Find Book Now buttons in navigation
+  document.querySelectorAll('a[href="#bookingForm"]').forEach(button => {
+
+    button.addEventListener("click", event => {
+
+      if (window.innerWidth > 768) return;
+
+      event.preventDefault();
+
+      section.classList.add("booking-modal-open");
+      document.body.style.overflow = "hidden";
+
+    });
+
+  });
+
+  // Close popup
+  close.addEventListener("click", () => {
+    section.classList.remove("booking-modal-open");
+    document.body.style.overflow = "";
+  });
+
+  // Close when clicking outside the form
+  section.addEventListener("click", event => {
+    if (
+      section.classList.contains("booking-modal-open") &&
+      !form.contains(event.target)
+    ) {
+      section.classList.remove("booking-modal-open");
+      document.body.style.overflow = "";
+    }
+  });
+
+});
 
 </script>
 </body>
