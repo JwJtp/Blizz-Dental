@@ -601,6 +601,10 @@ img,iframe,video{max-width:100%}
 </section>
 <style>
 
+/* =================================
+   HERO IMAGE - GOLD ARCH FRAME
+================================= */
+
 .hero-visual {
   height: 580px;
   position: relative;
@@ -613,6 +617,7 @@ img,iframe,video{max-width:100%}
   width: min(440px, 100%);
   height: 560px;
   padding: 6px;
+  box-sizing: border-box;
   overflow: hidden;
   border: 2px solid #D5A34A;
   border-radius: 230px 230px 12px 12px;
@@ -636,6 +641,59 @@ img,iframe,video{max-width:100%}
   border: 1px solid rgba(213, 163, 74, .75);
   border-radius: 220px 220px 7px 7px;
   pointer-events: none;
+}
+
+/* Large desktop */
+@media (min-width: 1400px) {
+  .hero-visual {
+    height: 620px;
+  }
+
+  .hero-image-frame {
+    width: 460px;
+    height: 590px;
+  }
+}
+
+/* Laptop and smaller desktop */
+@media (min-width: 769px) and (max-width: 1399px) {
+  .hero-visual {
+    height: 530px;
+  }
+
+  .hero-image-frame {
+    width: min(390px, 100%);
+    height: 510px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 481px) and (max-width: 768px) {
+  .hero-visual {
+    height: auto;
+    min-height: 510px;
+    margin-top: 25px;
+  }
+
+  .hero-image-frame {
+    width: min(380px, 85%);
+    height: 490px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .hero-visual {
+    height: auto;
+    min-height: 430px;
+    margin-top: 20px;
+  }
+
+  .hero-image-frame {
+    width: 88%;
+    max-width: 320px;
+    height: 420px;
+  }
 }
 
 </style>
@@ -662,20 +720,76 @@ img,iframe,video{max-width:100%}
   </div>
 </section>
 <style>
-  .about-visual {
+/* =================================
+   ABOUT IMAGE - GOLD ARCH FRAME
+================================= */
+
+.about-visual {
   position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
   padding: 8px;
+  box-sizing: border-box;
 }
 
 .about-visual img {
+  display: block;
   width: 100%;
   height: 520px;
   object-fit: cover;
   object-position: center;
   border: 2px solid #D6A13A;
   border-radius: 260px 260px 8px 8px;
-  display: block;
   box-shadow: 0 20px 50px rgba(80, 55, 20, 0.12);
+  box-sizing: border-box;
+}
+
+/* Large desktop */
+@media (min-width: 1400px) {
+  .about-visual {
+    max-width: 620px;
+  }
+
+  .about-visual img {
+    height: 550px;
+  }
+}
+
+/* Laptop */
+@media (min-width: 769px) and (max-width: 1399px) {
+  .about-visual {
+    max-width: 520px;
+  }
+
+  .about-visual img {
+    height: 480px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 481px) and (max-width: 768px) {
+  .about-visual {
+    max-width: 500px;
+  }
+
+  .about-visual img {
+    height: 460px;
+    border-radius: 230px 230px 8px 8px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .about-visual {
+    max-width: 340px;
+    padding: 5px;
+  }
+
+  .about-visual img {
+    height: 420px;
+    border-radius: 170px 170px 8px 8px;
+  }
 }
 </style>
 
