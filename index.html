@@ -605,6 +605,11 @@ img,iframe,video{max-width:100%}
    HERO IMAGE - GOLD ARCH FRAME
 ================================= */
 
+
+/* =================================
+   HERO IMAGE - RESPONSIVE GOLD ARCH
+================================= */
+
 .hero-visual {
   height: 580px;
   position: relative;
@@ -655,8 +660,8 @@ img,iframe,video{max-width:100%}
   }
 }
 
-/* Laptop and smaller desktop */
-@media (min-width: 769px) and (max-width: 1399px) {
+/* Laptop */
+@media (min-width: 1025px) and (max-width: 1399px) {
   .hero-visual {
     height: 530px;
   }
@@ -668,33 +673,42 @@ img,iframe,video{max-width:100%}
 }
 
 /* Tablet */
-@media (min-width: 481px) and (max-width: 768px) {
+@media (min-width: 601px) and (max-width: 1024px) {
   .hero-visual {
     height: auto;
-    min-height: 510px;
+    min-height: 500px;
     margin-top: 25px;
   }
 
   .hero-image-frame {
     width: min(380px, 85%);
-    height: 490px;
+    height: 480px;
   }
 }
 
 /* Mobile */
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .hero-visual {
     height: auto;
-    min-height: 430px;
-    margin-top: 20px;
+    min-height: 0;
+    margin: 20px auto 30px;
   }
 
   .hero-image-frame {
     width: 88%;
-    max-width: 320px;
+    max-width: 340px;
     height: 420px;
   }
 }
+
+/* Small mobile */
+@media (max-width: 380px) {
+  .hero-image-frame {
+    width: 90%;
+    height: 390px;
+  }
+}
+
 
 </style>
 
@@ -720,8 +734,9 @@ img,iframe,video{max-width:100%}
   </div>
 </section>
 <style>
+
 /* =================================
-   ABOUT IMAGE - GOLD ARCH FRAME
+   ABOUT IMAGE - RESPONSIVE GOLD ARCH
 ================================= */
 
 .about-visual {
@@ -757,7 +772,7 @@ img,iframe,video{max-width:100%}
 }
 
 /* Laptop */
-@media (min-width: 769px) and (max-width: 1399px) {
+@media (min-width: 1025px) and (max-width: 1399px) {
   .about-visual {
     max-width: 520px;
   }
@@ -768,29 +783,44 @@ img,iframe,video{max-width:100%}
 }
 
 /* Tablet */
-@media (min-width: 481px) and (max-width: 768px) {
+@media (min-width: 601px) and (max-width: 1024px) {
   .about-visual {
-    max-width: 500px;
+    max-width: 480px;
   }
 
   .about-visual img {
-    height: 460px;
-    border-radius: 230px 230px 8px 8px;
+    height: 440px;
+    border-radius: 220px 220px 8px 8px;
   }
 }
 
 /* Mobile */
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .about-visual {
-    max-width: 340px;
+    width: 100%;
+    max-width: 380px;
     padding: 5px;
   }
 
   .about-visual img {
-    height: 420px;
-    border-radius: 170px 170px 8px 8px;
+    width: 100%;
+    height: clamp(340px, 105vw, 420px);
+    border-radius: 190px 190px 8px 8px;
   }
 }
+
+/* Small mobile */
+@media (max-width: 380px) {
+  .about-visual {
+    max-width: 330px;
+  }
+
+  .about-visual img {
+    height: 360px;
+    border-radius: 165px 165px 8px 8px;
+  }
+}
+
 </style>
 
 <section class="services" id="services">
