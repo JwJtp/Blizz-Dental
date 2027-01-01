@@ -776,6 +776,19 @@ img,iframe,video{max-width:100%}
   position: relative;
   z-index: 5;
 }
+/* FIX: ABOUT SECTION EYEBROW DISAPPEARING */
+
+.about-section .section-eyebrow,
+.about-section .about-eyebrow {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+  position: relative;
+  z-index: 10;
+}
 
 /* Large desktop */
 @media (min-width: 1400px) {
