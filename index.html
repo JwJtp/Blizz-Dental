@@ -601,14 +601,11 @@ img,iframe,video{max-width:100%}
 </section>
 <style>
 
-/* =================================
-   HERO IMAGE - GOLD ARCH FRAME
-================================= */
 
-
-/* =================================
-   HERO IMAGE - RESPONSIVE GOLD ARCH
-================================= */
+/* ==========================================
+   HERO IMAGE - BLIZZ DENTAL
+   Warm ivory + antique gold arch
+========================================== */
 
 .hero-visual {
   height: 580px;
@@ -624,10 +621,18 @@ img,iframe,video{max-width:100%}
   padding: 6px;
   box-sizing: border-box;
   overflow: hidden;
+
   border: 2px solid #D5A34A;
   border-radius: 230px 230px 12px 12px;
-  background: #F8F1E6;
-  box-shadow: 0 25px 65px rgba(65, 48, 25, .16);
+
+  /* Matches the website's warm ivory background */
+  background: linear-gradient(
+    145deg,
+    #FAF7F2 0%,
+    #F4EAE0 100%
+  );
+
+  box-shadow: 0 25px 65px rgba(80, 55, 35, 0.13);
 }
 
 .hero-image-frame img {
@@ -643,7 +648,7 @@ img,iframe,video{max-width:100%}
   content: "";
   position: absolute;
   inset: 6px;
-  border: 1px solid rgba(213, 163, 74, .75);
+  border: 1px solid rgba(213, 163, 74, 0.75);
   border-radius: 220px 220px 7px 7px;
   pointer-events: none;
 }
@@ -735,9 +740,12 @@ img,iframe,video{max-width:100%}
 </section>
 <style>
 
-/* =================================
-   ABOUT IMAGE - RESPONSIVE GOLD ARCH
-================================= */
+
+
+/* ==========================================
+   ABOUT IMAGE - BLIZZ DENTAL
+   Gold arch + all-screen responsiveness
+========================================== */
 
 .about-visual {
   position: relative;
@@ -758,6 +766,15 @@ img,iframe,video{max-width:100%}
   border-radius: 260px 260px 8px 8px;
   box-shadow: 0 20px 50px rgba(80, 55, 20, 0.12);
   box-sizing: border-box;
+}
+
+/* Keep ABOUT eyebrow visible */
+.about-section .section-eyebrow {
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+  position: relative;
+  z-index: 5;
 }
 
 /* Large desktop */
@@ -803,7 +820,6 @@ img,iframe,video{max-width:100%}
   }
 
   .about-visual img {
-    width: 100%;
     height: clamp(340px, 105vw, 420px);
     border-radius: 190px 190px 8px 8px;
   }
@@ -820,6 +836,16 @@ img,iframe,video{max-width:100%}
     border-radius: 165px 165px 8px 8px;
   }
 }
+
+/* Extra small mobile */
+@media (max-width: 320px) {
+  .about-visual img {
+    height: 330px;
+    border-radius: 150px 150px 8px 8px;
+  }
+}
+
+
 
 </style>
 
