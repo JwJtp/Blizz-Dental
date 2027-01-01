@@ -592,10 +592,9 @@ img,iframe,video{max-width:100%}
   </div>
   <div class="hero-visual">
     <div class="hero-image-frame">
-      <img src="images/clinic.jpg" alt="Smiling patient at Blizz Dental clinic in Bengaluru" width="380" height="470" fetchpriority="high" decoding="async">
+      <img src="images/clini.jpg" alt="Smiling patient at Blizz Dental clinic in Bengaluru" width="380" height="470" fetchpriority="high" decoding="async">
     </div>
-    <div class="floating-note one"><strong>Gentle Care</strong><span>YOUR COMFORT FIRST</span></div>
-    <div class="floating-note two"><strong>Beautiful Smiles</strong><span>MADE WITH PRECISION</span></div>
+
   </div>
   <div class="hero-decoration" aria-hidden="true">✳</div>
 </section>
@@ -603,45 +602,54 @@ img,iframe,video{max-width:100%}
 
 
 /* ==========================================
-   HERO IMAGE - BLIZZ DENTAL
-   Warm ivory + antique gold arch
+   BLIZZ DENTAL - FINAL HERO IMAGE FIX
+   Remove bottom empty space
 ========================================== */
 
 .hero-visual {
-  height: 580px;
-  position: relative;
-  display: grid;
-  place-items: center;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 15px 10px 30px !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .hero-image-frame {
   position: relative;
-  width: min(440px, 100%);
-  height: 560px;
-  padding: 6px;
-  box-sizing: border-box;
+  width: min(560px, 100%) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+
+  padding: 5px;
   overflow: hidden;
+  box-sizing: border-box;
 
   border: 2px solid #D5A34A;
-  border-radius: 230px 230px 12px 12px;
+  border-radius: 38px 38px 10px 10px;
 
-  /* Matches the website's warm ivory background */
-  background: linear-gradient(
-    145deg,
-    #FAF7F2 0%,
-    #F4EAE0 100%
-  );
-
-  box-shadow: 0 25px 65px rgba(80, 55, 35, 0.13);
+  background: #FAF7F2;
+  box-shadow: 0 20px 50px rgba(80, 55, 35, 0.12);
 }
 
 .hero-image-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  border-radius: 220px 220px 7px 7px;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+
+  object-fit: unset !important;
+  object-position: center !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  border-radius: 32px 32px 5px 5px;
+  filter: none !important;
+  transform: none !important;
+  opacity: 1 !important;
 }
 
 .hero-image-frame::after {
@@ -649,71 +657,20 @@ img,iframe,video{max-width:100%}
   position: absolute;
   inset: 6px;
   border: 1px solid rgba(213, 163, 74, 0.75);
-  border-radius: 220px 220px 7px 7px;
+  border-radius: 33px 33px 6px 6px;
   pointer-events: none;
 }
 
-/* Large desktop */
-@media (min-width: 1400px) {
-  .hero-visual {
-    height: 620px;
-  }
-
-  .hero-image-frame {
-    width: 460px;
-    height: 590px;
-  }
-}
-
-/* Laptop */
-@media (min-width: 1025px) and (max-width: 1399px) {
-  .hero-visual {
-    height: 530px;
-  }
-
-  .hero-image-frame {
-    width: min(390px, 100%);
-    height: 510px;
-  }
-}
-
-/* Tablet */
-@media (min-width: 601px) and (max-width: 1024px) {
-  .hero-visual {
-    height: auto;
-    min-height: 500px;
-    margin-top: 25px;
-  }
-
-  .hero-image-frame {
-    width: min(380px, 85%);
-    height: 480px;
-  }
-}
-
-/* Mobile */
 @media (max-width: 600px) {
-  .hero-visual {
-    height: auto;
-    min-height: 0;
-    margin: 20px auto 30px;
+  .hero-image-frame {
+    width: 100% !important;
+    border-radius: 28px 28px 8px 8px;
   }
 
-  .hero-image-frame {
-    width: 88%;
-    max-width: 340px;
-    height: 420px;
+  .hero-image-frame img {
+    border-radius: 22px 22px 5px 5px;
   }
 }
-
-/* Small mobile */
-@media (max-width: 380px) {
-  .hero-image-frame {
-    width: 90%;
-    height: 390px;
-  }
-}
-
 
 </style>
 
@@ -721,7 +678,7 @@ img,iframe,video{max-width:100%}
   <div class="section-wrap about-grid">
     <div class="about-visual reveal">
       <img src="images/dis.jpg" alt="Modern dental clinic interior at Blizz Dental" width="600" height="520" loading="lazy" decoding="async">
-      <div class="about-badge"><strong>01</strong><span>YOUR SMILE JOURNEY</span></div>
+    
     </div>
     <div class="reveal">
       <p class="section-eyebrow">A Little About Us</p>
@@ -776,19 +733,7 @@ img,iframe,video{max-width:100%}
   position: relative;
   z-index: 5;
 }
-/* FIX: ABOUT SECTION EYEBROW DISAPPEARING */
 
-.about-section .section-eyebrow,
-.about-section .about-eyebrow {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  transform: none !important;
-  animation: none !important;
-  transition: none !important;
-  position: relative;
-  z-index: 10;
-}
 
 /* Large desktop */
 @media (min-width: 1400px) {
